@@ -45,9 +45,11 @@ public class ReflectionAnnotations {
 				if (nameList.isEmpty()) { throw new IllegalArgumentException("@Class names cannot be empty"); }
 				String[] names = nameList.toArray(new String[nameList.size()]);
 				for (int i = 0; i < names.length; i++) {// Replace NMS & OBC
+					// Use the resolved packages so {nms} works on 1.17+ (net.minecraft, no version)
+					// and {obc} follows the real OBC package (versioned on Spigot, un-versioned on 1.20.5+ Paper).
 					names[i] = names[i]
-							.replace("{nms}", "net.minecraft.server." + MinecraftVersion.VERSION.packageName())
-							.replace("{obc}", "org.bukkit.craftbukkit." + MinecraftVersion.VERSION.packageName());
+							.replace("{nms}", Minecraft.getNMSPackage())
+							.replace("{obc}", Minecraft.getOBCPackage());
 				}
 				try {
 					if (ClassWrapper.class.isAssignableFrom(field.getType())) {
