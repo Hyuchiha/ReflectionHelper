@@ -160,10 +160,22 @@ public class Minecraft {
         v1_19_R2(11902),
         v1_19_R3(11904),
 
-        /// (Potentially) Upcoming versions
         v1_20_R1(12001),
+        v1_20_R2(12002),
+        v1_20_R3(12003),
 
         v1_21_R1(12101),
+        v1_21_R2(12102),
+        v1_21_R3(12103),
+        v1_21_R4(12104),
+        v1_21_R5(12105),
+        v1_21_R6(12106),
+        v1_21_R7(12107),
+
+        /// (Potentially) Upcoming versions
+        v1_22_R1(12201),
+
+        v1_23_R1(12301),
         ;
 
         private final MinecraftVersion version;
